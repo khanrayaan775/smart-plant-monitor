@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": -3, "left": 156.4, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 24.04, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -87.7, "left": 230.2, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "bb1:bn.1", "esp:GND.2", "black", [ "h-68", "v-164.5" ] ],
+    [ "bb1:bp.8", "pot1:VCC", "red", [ "v0" ] ],
+    [ "bb1:bp.1", "esp:4", "red", [ "v0" ] ],
+    [ "pot1:GND", "bb1:bn.6", "black", [ "v0" ] ],
+    [ "pot1:SIG", "bb1:bp.7", "green", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}

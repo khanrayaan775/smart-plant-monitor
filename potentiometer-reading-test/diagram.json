@@ -3,9 +3,16 @@
   "author": "Anonymous maker",
   "editor": "wokwi",
   "parts": [
-    { "type": "wokwi-breadboard", "id": "bb1", "top": -3, "left": 156.4, "attrs": {} },
+    { "type": "wokwi-breadboard", "id": "bb1", "top": -3, "left": 175.6, "attrs": {} },
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 24.04, "attrs": {} },
-    { "type": "wokwi-potentiometer", "id": "pot1", "top": -87.7, "left": 230.2, "attrs": {} }
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -87.7, "left": 230.2, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 223.94,
+      "left": 230.63,
+      "attrs": { "i2cAddress": "0x3c" }
+    }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
@@ -14,7 +21,11 @@
     [ "bb1:bp.8", "pot1:VCC", "red", [ "v0" ] ],
     [ "bb1:bp.1", "esp:4", "red", [ "v0" ] ],
     [ "pot1:GND", "bb1:bn.6", "black", [ "v0" ] ],
-    [ "pot1:SIG", "bb1:bp.7", "green", [ "v0" ] ]
+    [ "pot1:SIG", "bb1:bp.7", "green", [ "v0" ] ],
+    [ "oled1:VCC", "esp:3V3", "blue", [ "v-9.6", "h-239.85", "v-192" ] ],
+    [ "oled1:GND", "bb1:bn.7", "black", [ "v0" ] ],
+    [ "oled1:SDA", "esp:21", "magenta", [ "h-163.13", "v-153.6" ] ],
+    [ "oled1:SCL", "esp:22", "purple", [ "v-19.2", "h-124.5", "v-163.2" ] ]
   ],
   "dependencies": {}
 }
